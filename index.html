@@ -162,8 +162,8 @@ button:hover{background:#963006}
 <div class="total-line"><span>Total estimé</span><span id="total">0 €</span></div>
 <p class="note">Pour les mini fondants : 2 € l’unité ou 10 € le lot de 6 (et 10 € par lot supplémentaire). Commandes à retirer en boutique.</p>
 </div>
-<button type="submit">Préparer ma commande par e-mail</button>
-<p class="small">Après validation, votre application e-mail s’ouvrira avec le récapitulatif de votre commande. Il vous restera à cliquer sur « Envoyer » pour transmettre la commande.</p>
+<button id="submitButton" type="submit">Envoyer ma commande par e-mail</button>
+<p class="small" id="submitStatus" role="status" aria-live="polite">Votre commande sera envoyée directement par e-mail, sans ouvrir votre messagerie.</p>
 </form>
 </main>
 <script>
@@ -198,16 +198,16 @@ function refresh(){
 }
 form.addEventListener('input',refresh);
 form.addEventListener('change',refresh);
-form.addEventListener('submit',e=>{
+form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!form.reportValidity())return;
   const {rows,total}=getOrder();
   if(!rows.length){alert('Veuillez sélectionner au moins un produit.');return;}
   const data=new FormData(form);
   const lines=rows.map(r=>`- ${r.name}${r.detail} : ${r.qty} → ${euro(r.lineTotal)}`);
-  const body=[
+  const message=[
     'Bonjour,','',
-    'Je souhaite passer la commande suivante :','',
+    'Nouvelle commande Luce Lakay :','',
     ...lines,'',
     `TOTAL ESTIMÉ : ${euro(total)}`,'',
     'COORDONNÉES',
@@ -216,11 +216,36 @@ form.addEventListener('submit',e=>{
     `E-mail : ${data.get('email')}`,
     `Téléphone : ${data.get('telephone')}`,
     `Commentaire : ${data.get('commentaire')||'Aucun'}`,'',
-    'Merci !'
+    'Commande envoyée depuis le formulaire en ligne Luce Lakay.'
   ].join('\n');
-  const subject=encodeURIComponent('Commande de bougies — Luce Lakay');
-  const mailto=`mailto:ilona.fioravanti@gmail.com?subject=${subject}&body=${encodeURIComponent(body)}`;
-  window.location.href=mailto;
+  const button=document.getElementById('submitButton');
+  const status=document.getElementById('submitStatus');
+  button.disabled=true;
+  button.textContent='Envoi en cours…';
+  status.textContent='Envoi de votre commande…';
+  try{
+    const response=await fetch('https://formsubmit.co/ajax/ilona.fioravanti@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        name:`${data.get('prenom')} ${data.get('nom')}`,
+        email:data.get('email'),
+        _replyto:data.get('email'),
+        _subject:'Nouvelle commande — Luce Lakay',
+        message
+      })
+    });
+    const result=await response.json();
+    if(String(result.success)!=='true')throw new Error(result.message||'L’envoi n’a pas abouti.');
+    status.textContent='Merci ! Votre commande a bien été envoyée. Vous recevrez une confirmation si nécessaire.';
+    form.reset();
+    refresh();
+  }catch(error){
+    status.textContent=`Impossible d’envoyer la commande pour le moment. ${error.message||'Veuillez réessayer dans quelques instants.'}`;
+  }finally{
+    button.disabled=false;
+    button.textContent='Envoyer ma commande par e-mail';
+  }
 });
 refresh();
 </script></body></html>
