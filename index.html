@@ -240,19 +240,37 @@ form.addEventListener('submit',e=>{
   const {rows,total}=getOrder();
   if(!rows.length){alert('Veuillez sélectionner au moins un produit.');return;}
   const data=new FormData(form);
-  const lines=rows.map(r=>`- ${r.name}${r.detail} : ${r.qty} → ${euro(r.lineTotal)}`);
+  const lines=rows.map(r=>`• ${r.name}${r.detail}
+  Quantité : ${r.qty}
+  Sous-total : ${euro(r.lineTotal)}`);
   const message=[
-    'Bonjour,','',
-    'Nouvelle commande Luce Lakay :','',
-    ...lines,'',
-    `TOTAL ESTIMÉ : ${euro(total)}`,'',
-    'COORDONNÉES',
+    'LUCE LAKAY',
+    'BON DE COMMANDE',
+    '================================',
+    '',
+    'VOTRE SÉLECTION',
+    '--------------------------------',
+    ...lines,
+    '',
+    '================================',
+    `TOTAL ESTIMÉ : ${euro(total)}`,
+    '================================',
+    '',
+    'RETRAIT',
+    'Commande à retirer en boutique.',
+    '',
+    'VOS COORDONNÉES',
+    '--------------------------------',
     `Nom : ${data.get('nom')}`,
     `Prénom : ${data.get('prenom')}`,
     `E-mail : ${data.get('email')}`,
     `Téléphone : ${data.get('telephone')}`,
-    `Commentaire : ${data.get('commentaire')||'Aucun'}`,'',
-    'Commande envoyée depuis le formulaire en ligne Luce Lakay.'
+    '',
+    'COMMENTAIRE',
+    data.get('commentaire')||'Aucun',
+    '',
+    'Merci pour votre commande !',
+    'Luce Lakay — Bougies artisanales'
   ].join('\\n');
   const subject='Nouvelle commande — Luce Lakay';
   const mailto='mailto:ilona.fioravanti@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
