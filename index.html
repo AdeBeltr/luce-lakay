@@ -221,7 +221,7 @@ function getOrder(){
     }
     if(name==='Collection Solèy y Luna'){
       const variant=form.querySelector('[name="modele_soleil_lune"]').value;
-      detail=` — modèle ${variant} (${qty} pièce(s))`;
+      detail=` — modèle ${variant}`;
     }
     total+=lineTotal;
     rows.push({name,qty,lineTotal,detail});
