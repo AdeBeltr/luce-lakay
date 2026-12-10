@@ -258,6 +258,7 @@ form.addEventListener('submit',e=>{
     '',
     'RETRAIT',
     'Commande à retirer en boutique.',
+    '1 rue Antoine Maille, 13005 Marseille',
     '',
     'VOS COORDONNÉES',
     '--------------------------------',
@@ -271,13 +272,9 @@ form.addEventListener('submit',e=>{
     '',
     'Merci pour votre commande !',
     'Luce Lakay — Bougies artisanales',
-    '',
-    '--------------------------------',
-    'RETROUVEZ-NOUS',
-    'Boutique : 1 rue Antoine Maille, 13005 Marseille',
     'Instagram : https://www.instagram.com/lucelakay/'
-  ].join('\n');
-  const subject='Nouvelle commande — Luce Lakay';
+  ].join('\\n');
+  const subject='Commande Luce Lakay';
   const mailto='mailto:ilona.fioravanti@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
   document.getElementById('submitStatus').textContent='Votre application e-mail va s’ouvrir avec votre commande préremplie. Pensez à appuyer sur Envoyer dans votre messagerie.';
   window.location.href=mailto;
