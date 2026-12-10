@@ -41,9 +41,9 @@ button:hover{background:#963006}
   .product{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}
   .product img{width:112px;height:100%;min-height:150px;aspect-ratio:auto;object-fit:cover}
   .product-info{padding:12px 12px 12px}
-  .product-top{gap:8px;align-items:flex-start}
-  h3{font-size:15px;line-height:1.2}
-  .price{font-size:14px}
+  .product-top{display:flex;flex-direction:column;gap:4px;align-items:stretch;min-width:0}
+  h3{font-size:15px;line-height:1.2;min-width:0;overflow-wrap:anywhere;word-break:normal}
+  .price{font-size:14px;white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.25}
   .product p{font-size:12px;line-height:1.35;margin:7px 0 10px;min-height:0}
   .qty,.variant{font-size:13px;gap:8px}
   .qty input{width:76px;padding:9px 5px}
